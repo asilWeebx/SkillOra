@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SkillOra — Master IELTS with Confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Sora',system-ui,sans-serif;background:#F8F7F2;color:#0F0E0A;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{
+  --brand:#1A4ED8;--brand-d:#1236B0;--brand-lt:#EEF3FF;--brand-mu:rgba(26,78,216,.1);
+  --ink:#0F0E0A;--ink2:#262218;--ink3:#68625A;--ink4:#A49E94;
+  --bg:#F8F7F2;--bg2:#F0EDE4;--bg3:#E6E2D6;
+  --border:#E2DDD0;--border2:#C8C3B4;
+  --green:#166534;--green-lt:#DCFCE7;
+  --amber:#92400E;--amber-lt:#FEF3C7;
+  --red:#DC2626;--red-lt:#FEE2E2;
+  --purple:#5B21B6;--purple-lt:#EDE9FE;
+  --teal:#0F766E;--teal-lt:#CCFBF1;
+  --sh:0 2px 8px rgba(0,0,0,.06),0 1px 3px rgba(0,0,0,.04);
+  --sh2:0 8px 28px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.04);
+  --sh3:0 20px 56px rgba(0,0,0,.1),0 6px 16px rgba(0,0,0,.05);
+  --sh4:0 36px 80px rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.06);
+  --r:10px;--r2:14px;--r3:20px;--r4:28px;--rf:999px;
+  --display:'DM Serif Display',Georgia,serif;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.5)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fu{animation:fadeUp .6s ease both}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:all .3s}
+nav.sc{background:rgba(248,247,242,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.3rem;cursor:pointer;user-select:none}
+.logo-box{width:38px;height:38px;background:var(--brand);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-links{display:flex;gap:2px;list-style:none}
+.nav-links a{display:block;padding:6px 13px;border-radius:var(--rf);color:var(--ink3);font-size:.87rem;font-weight:500;transition:all .2s}
+.nav-links a:hover{background:var(--bg2);color:var(--ink)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:var(--rf);border:none;cursor:pointer;transition:all .2s;letter-spacing:-.01em;white-space:nowrap;font-family:inherit}
+.btn-p{background:var(--brand);color:#fff;box-shadow:0 4px 18px rgba(26,78,216,.28)}
+.btn-p:hover{background:var(--brand-d);transform:translateY(-1px);box-shadow:0 6px 24px rgba(26,78,216,.36)}
+.btn-g{background:transparent;color:var(--ink2);border:1.5px solid var(--border2)}
+.btn-g:hover{border-color:var(--brand);color:var(--brand)}
+.btn-w{background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.1)}
+.btn-w:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.13)}
+.btn-ow{background:transparent;border:1.5px solid rgba(255,255,255,.25);color:#fff}
+.btn-ow:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+.sm{padding:8px 18px;font-size:.82rem}
+.md{padding:11px 24px;font-size:.9rem}
+.lg{padding:13px 30px;font-size:.95rem}
+.xl{padding:15px 42px;font-size:1rem}
+.full{width:100%;justify-content:center}
+
+/* ── SECTION BASE ── */
+section{padding:100px 5%}
+.stag{display:inline-flex;align-items:center;gap:8px;color:var(--brand);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.stag::before{content:'';width:20px;height:2px;background:var(--brand);border-radius:2px}
+.sh{font-family:var(--display);font-weight:400;line-height:1.1;letter-spacing:-.02em;margin-bottom:.9rem}
+.sd{font-size:1rem;color:var(--ink3);line-height:1.75}
+.shb{margin-bottom:3.5rem;text-align:center}
+.shb .sd{max-width:520px;margin:0 auto}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r4);transition:all .22s;box-shadow:var(--sh)}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--rf);font-size:.72rem;font-weight:700}
+.bb{background:var(--brand-lt);color:var(--brand)}
+.bg{background:var(--green-lt);color:var(--green)}
+.ba{background:var(--amber-lt);color:var(--amber)}
+.bp{background:var(--purple-lt);color:var(--purple)}
+
+/* ── TABS ── */
+.tabrow{display:inline-flex;background:var(--bg3);border-radius:var(--rf);padding:4px;gap:3px}
+.tab{display:flex;align-items:center;gap:7px;padding:9px 22px;border-radius:var(--rf);border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:.88rem;transition:all .2s;background:transparent;color:var(--ink3)}
+.tab.on{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+
+/* ── PROGRESS BAR ── */
+.pbar{height:5px;background:var(--bg3);border-radius:99px;overflow:hidden}
+.pfill{height:100%;border-radius:99px}
+
+/* ── FAQ ── */
+.fq{background:#fff;border:1px solid var(--border);border-radius:var(--r3);overflow:hidden;margin-bottom:.7rem;transition:border-color .2s}
+.fq.open{border-color:var(--brand)}
+.fq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.6rem;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;font-size:.95rem;text-align:left}
+.fq-a{padding:0 1.6rem 1.2rem;font-size:.9rem;color:var(--ink3);line-height:1.75;display:none}
+.fq.open .fq-a{display:block;animation:slideDown .2s ease}
+.fq-ch{transition:transform .2s;color:var(--ink4);flex-shrink:0;font-size:.9rem}
+.fq.open .fq-ch{transform:rotate(180deg)}
+
+/* ── TICKER ── */
+.ticker-wrap{background:var(--ink);overflow:hidden;padding:1.4rem 0}
+.ticker{display:flex;animation:ticker 26s linear infinite;width:200%}
+.ti{display:flex;align-items:center;gap:14px;flex-shrink:0;color:#fff;margin-right:3.5rem}
+
+/* ── LEADERBOARD ── */
+.lbr{display:flex;align-items:center;gap:1rem;padding:1rem 2rem;border-bottom:1px solid var(--border)}
+.lbr:nth-child(odd){background:#fff}
+.lbr:nth-child(even){background:var(--bg)}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;flex-shrink:0}
+
+/* ── PRICING ── */
+.pc{border-radius:var(--r4);padding:2.5rem;display:flex;flex-direction:column}
+.pc.dark{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.pc.std{background:#fff;border:1px solid var(--border)}
+.pc.center{background:#fff;border:2px solid var(--brand-lt)}
+.fr{display:flex;gap:9px;font-size:.86rem;margin-bottom:8px;align-items:flex-start;line-height:1.5}
+
+/* ── FOOTER ── */
+footer{background:#08070B;padding:4rem 5% 2rem;color:rgba(255,255,255,.4)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:2rem}
+.fh{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.22);margin-bottom:1.2rem}
+.fl{font-size:.87rem;color:rgba(255,255,255,.42);display:block;margin-bottom:.55rem;cursor:pointer;transition:color .2s}
+.fl:hover{color:#fff}
+
+/* ── HERO PREVIEW ── */
+.hprev{max-width:960px;margin:0 auto;border-radius:var(--r4) var(--r4) 0 0;border:1px solid var(--border);background:var(--bg2);padding:1.4rem 1.4rem 0;box-shadow:var(--sh4);animation:float 6s ease-in-out infinite;position:relative;z-index:1}
+.bbar{display:flex;align-items:center;gap:6px;margin-bottom:1.2rem}
+.burl{background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px 14px;font-size:.7rem;color:var(--ink3)}
+.pgrid{display:grid;grid-template-columns:185px 1fr;gap:1rem;height:330px}
+.psidebar{background:#fff;border-radius:var(--r3) var(--r3) 0 0;border:1px solid var(--border);border-bottom:none;padding:1rem .9rem;display:flex;flex-direction:column;gap:3px}
+.sni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:var(--r);font-size:.76rem;font-weight:500;color:var(--ink3)}
+.sni.on{background:var(--brand-lt);color:var(--brand);font-weight:700}
+.pmain{display:flex;flex-direction:column;gap:.9rem}
+.wbanner{background:linear-gradient(135deg,#1A4ED8,#4338CA);border-radius:var(--r3);padding:1.2rem 1.6rem;display:flex;align-items:center;justify-content:space-between;color:#fff}
+.ms{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:.7rem;text-align:center}
+
+/* ── RESP ── */
+@media(max-width:920px){
+  .nav-links,.nav-d{display:none!important}
+  .mob-btn{display:flex!important}
+  .g3,.g4{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  section{padding:64px 5%}
+  .pgrid{grid-template-columns:1fr}
+  .psidebar{display:none}
+  .two-col{grid-template-columns:1fr!important}
+  .pricing-grid{grid-template-columns:1fr!important}
+}
+@media(max-width:600px){
+  .fg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-box">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    SkillOra
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#training">Training Space</a></li>
+    <li><a href="#sections">IELTS Sections</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#ranking">Ranking</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+
+  <div class="nav-d" style="display:flex;gap:10px;align-items:center">
+    <button class="btn btn-g sm" onclick="location.href='login.html'">Login</button>
+    <button class="btn btn-p sm" onclick="location.href='signup.html'">Get Started →</button>
+  </div>
+
+  <button class="mob-btn btn btn-g sm" id="mbt" style="display:none" onclick="toggleMob()">☰</button>
+</nav>
+
+<!-- Mobile Nav -->
+<div id="mobnav" style="display:none;position:fixed;inset:66px 0 0 0;z-index:199;background:#fff;padding:1.5rem 5%;flex-direction:column;gap:.3rem;overflow-y:auto;animation:slideDown .2s ease">
+  <a href="#features" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">Features</a>
+  <a href="#training" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">Training Space</a>
+  <a href="#sections" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">IELTS Sections</a>
+  <a href="#pricing" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">Pricing</a>
+  <a href="#ranking" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">Ranking</a>
+  <a href="#about" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">About Us</a>
+  <a href="#faq" onclick="toggleMob()" style="display:block;padding:13px 0;font-size:.98rem;font-weight:500;border-bottom:1px solid var(--border);color:var(--ink2)">FAQ</a>
+  <div style="display:flex;gap:10px;margin-top:1.5rem">
+    <button class="btn btn-g md full" onclick="location.href='login.html'">Login</button>
+    <button class="btn btn-p md full" onclick="location.href='signup.html'">Sign Up</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section style="padding-top:110px;padding-bottom:0;background:linear-gradient(165deg,#EEF3FF 0%,#F8F7F2 55%);position:relative;overflow:hidden;text-align:center">
+  <!-- Dot grid -->
+  <div style="position:absolute;inset:0;pointer-events:none;opacity:.04;background-image:radial-gradient(circle,#1A4ED8 1px,transparent 1px);background-size:28px 28px"></div>
+  <!-- Glow -->
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:900px;height:500px;pointer-events:none;background:radial-gradient(ellipse at center top,rgba(26,78,216,.09) 0%,transparent 70%)"></div>
+
+  <!-- Announce pill -->
+  <div class="fu" style="display:inline-flex;align-items:center;gap:8px;background:var(--brand-lt);border:1px solid rgba(26,78,216,.22);border-radius:var(--rf);padding:6px 18px;font-size:.78rem;font-weight:600;color:var(--brand);margin-bottom:2rem">
+    <span style="width:7px;height:7px;background:var(--brand);border-radius:50%;animation:pulseDot 2s ease infinite"></span>
+    Official-level IELTS platform · Now available in Uzbekistan 🇺🇿
+  </div>
+
+  <h1 class="fu d1" style="font-family:var(--display);font-weight:400;font-size:clamp(3rem,6.5vw,6rem);line-height:1.06;letter-spacing:-.03em;margin-bottom:1.5rem">
+    Achieve your<br/>
+    <em style="color:var(--brand)">IELTS band score</em><br/>
+    with confidence
+  </h1>
+
+  <p class="fu d2" style="font-size:clamp(1rem,1.6vw,1.18rem);color:var(--ink3);max-width:560px;margin:0 auto 2.5rem;line-height:1.8">
+    Real mock exams, AI writing feedback, typing trainer, vocabulary builder,
+    and live progress analytics — for self-learners and education centers.
+  </p>
+
+  <div class="fu d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:3.5rem">
+    <button class="btn btn-p xl" onclick="location.href='signup.html'">
+      Start Self-Study Free
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+    <button class="btn btn-g xl" onclick="location.href='request-demo.html'">
+      🏢 Request Center Demo
+    </button>
+  </div>
+
+  <!-- Trust badges -->
+  <div class="fu d4" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-bottom:5rem">
+    <span style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--ink3);font-weight:500">
+      <svg width="14" height="14" fill="none" stroke="var(--green)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Official IELTS Format
+    </span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--ink3);font-weight:500">
+      <svg width="14" height="14" fill="none" stroke="var(--green)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>AI Writing Feedback
+    </span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--ink3);font-weight:500">
+      <svg width="14" height="14" fill="none" stroke="var(--green)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Anti-Cheat System
+    </span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--ink3);font-weight:500">
+      <svg width="14" height="14" fill="none" stroke="var(--green)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>340+ Partner Centers
+    </span>
+    <span style="display:flex;align-items:center;gap:6px;font-size:.83rem;color:var(--ink3);font-weight:500">
+      <svg width="14" height="14" fill="none" stroke="var(--green)" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Mobile Ready
+    </span>
+  </div>
+
+  <!-- Dashboard mockup -->
+  <div class="hprev">
+    <div class="bbar">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5f57"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#ffbd2e"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#28c840"></span>
+      <div style="flex:1;height:1px;background:var(--border);margin:0 10px"></div>
+      <div class="burl">skillora.uz/dashboard</div>
+      <div style="flex:1;height:1px;background:var(--border);margin:0 10px"></div>
+    </div>
+    <div class="pgrid">
+      <div class="psidebar">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:.9rem;font-family:var(--display);font-size:.95rem;padding:0 .3rem">
+          <div style="width:26px;height:26px;background:var(--brand);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+          </div>SkillOra
+        </div>
+        <div class="sni on">📊 Dashboard</div>
+        <div class="sni">🎯 Practice</div>
+        <div class="sni">📝 Mock Exams</div>
+        <div class="sni">⌨️ Typing Trainer</div>
+        <div class="sni">🧠 Vocabulary</div>
+        <div class="sni">🏆 Achievements</div>
+        <div class="sni">📈 Progress</div>
+        <div class="sni">⚙️ Settings</div>
+      </div>
+      <div class="pmain">
+        <div class="wbanner">
+          <div>
+            <div style="font-size:.73rem;opacity:.7;margin-bottom:3px">Good morning,</div>
+            <div style="font-size:1.3rem;font-weight:800;letter-spacing:-.02em">Azizbek!</div>
+            <div style="font-size:.73rem;opacity:.65;margin-top:3px">Band: <b>6.5</b> → Target: <b>7.5</b></div>
+          </div>
+          <div style="display:flex;gap:1rem">
+            <div style="background:rgba(255,255,255,.14);border-radius:var(--r2);padding:.7rem 1.1rem;text-align:center">
+              <div style="font-size:1.7rem;font-weight:800;line-height:1">14</div>
+              <div style="font-size:.63rem;opacity:.75;margin-top:2px">Day Streak 🔥</div>
+            </div>
+            <div style="background:rgba(255,255,255,.14);border-radius:var(--r2);padding:.7rem 1.1rem;text-align:center">
+              <div style="font-size:1.7rem;font-weight:800;line-height:1">#4</div>
+              <div style="font-size:.63rem;opacity:.75;margin-top:2px">Rank 🏆</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem">
+          <div class="ms"><div style="font-size:1.1rem;font-weight:800;color:var(--brand)">6.5</div><div style="font-size:.62rem;color:var(--ink4);margin-top:1px">Band Score</div></div>
+          <div class="ms"><div style="font-size:1.1rem;font-weight:800;color:var(--ink)">42h</div><div style="font-size:.62rem;color:var(--ink4);margin-top:1px">Study Time</div></div>
+          <div class="ms"><div style="font-size:1.1rem;font-weight:800;color:var(--green)">86%</div><div style="font-size:.62rem;color:var(--ink4);margin-top:1px">Accuracy</div></div>
+          <div class="ms"><div style="font-size:1.1rem;font-weight:800;color:var(--purple)">310</div><div style="font-size:.62rem;color:var(--ink4);margin-top:1px">WPM Speed</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r3);padding:1rem 1.2rem;flex:1">
+          <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink4);margin-bottom:.8rem">Section Progress</div>
+          <div style="margin-bottom:.55rem"><div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;margin-bottom:3px"><span>Reading</span><span style="color:var(--brand)">78%</span></div><div class="pbar"><div class="pfill" style="width:78%;background:var(--brand)"></div></div></div>
+          <div style="margin-bottom:.55rem"><div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;margin-bottom:3px"><span>Listening</span><span style="color:var(--purple)">65%</span></div><div class="pbar"><div class="pfill" style="width:65%;background:var(--purple)"></div></div></div>
+          <div style="margin-bottom:.55rem"><div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;margin-bottom:3px"><span>Writing</span><span style="color:var(--amber)">52%</span></div><div class="pbar"><div class="pfill" style="width:52%;background:var(--amber)"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;margin-bottom:3px"><span>Speaking</span><span style="color:var(--green)">44%</span></div><div class="pbar"><div class="pfill" style="width:44%;background:var(--green)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div style="display:flex;flex:0 0 50%">
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">12,000+</div><div style="font-size:.7rem;opacity:.4">Active Students</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">340+</div><div style="font-size:.7rem;opacity:.4">Partner Centers</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">7.2</div><div style="font-size:.7rem;opacity:.4">Avg Band Score</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">98%</div><div style="font-size:.7rem;opacity:.4">Satisfaction Rate</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">50,000+</div><div style="font-size:.7rem;opacity:.4">Exams Completed</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">AI-Powered</div><div style="font-size:.7rem;opacity:.4">Writing Feedback</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">Real-time</div><div style="font-size:.7rem;opacity:.4">Anti-Cheat System</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">4 Skills</div><div style="font-size:.7rem;opacity:.4">Full IELTS Coverage</div></div></div>
+    </div>
+    <div style="display:flex;flex:0 0 50%" aria-hidden="true">
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">12,000+</div><div style="font-size:.7rem;opacity:.4">Active Students</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">340+</div><div style="font-size:.7rem;opacity:.4">Partner Centers</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">7.2</div><div style="font-size:.7rem;opacity:.4">Avg Band Score</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">98%</div><div style="font-size:.7rem;opacity:.4">Satisfaction Rate</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">50,000+</div><div style="font-size:.7rem;opacity:.4">Exams Completed</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">AI-Powered</div><div style="font-size:.7rem;opacity:.4">Writing Feedback</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">Real-time</div><div style="font-size:.7rem;opacity:.4">Anti-Cheat System</div></div><div style="width:1px;height:28px;background:rgba(255,255,255,.1)"></div></div>
+      <div class="ti"><div><div style="font-size:1.2rem;font-weight:800">4 Skills</div><div style="font-size:.7rem;opacity:.4">Full IELTS Coverage</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FEATURES
+══════════════════════════════════════ -->
+<section id="features">
+  <div class="shb">
+    <div class="stag">Platform</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Built for learners &amp;<br/><em style="color:var(--brand)">education centers</em></h2>
+    <p class="sd">Two complete flows — individual self-study and center management — on one platform.</p>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-bottom:3rem">
+    <div class="tabrow">
+      <button class="tab on" id="tab1" onclick="switchTab('student')">🎓 Self-Study Students</button>
+      <button class="tab" id="tab2" onclick="switchTab('center')">🏢 Education Centers</button>
+    </div>
+  </div>
+
+  <div class="g3" id="feat-grid" style="max-width:1060px;margin:0 auto"></div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TRAINING SPACE
+══════════════════════════════════════ -->
+<section id="training" style="background:var(--bg2)">
+  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center" class="two-col">
+    <div>
+      <div class="stag">Training Space</div>
+      <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Your daily<br/><em style="color:var(--brand)">practice hub</em></h2>
+      <p class="sd" style="margin-bottom:2rem">Practice a specific IELTS skill every day. Track daily goals, see what to study next, and build the consistency that leads to real band improvement.</p>
+
+      <div id="train-skills"></div>
+
+      <div style="margin-top:1.5rem">
+        <button class="btn btn-p lg" onclick="location.href='signup.html'">
+          Try Training Space Free →
+        </button>
+      </div>
+    </div>
+
+    <!-- Daily goals card -->
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r4);box-shadow:var(--sh3);overflow:hidden">
+      <div style="background:linear-gradient(135deg,#1A4ED8,#4338CA);padding:1.5rem;color:#fff">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem">
+          <div>
+            <div style="font-size:.73rem;opacity:.7">Thursday, March 14</div>
+            <div style="font-size:1.2rem;font-weight:800;letter-spacing:-.02em">Daily Goals</div>
+          </div>
+          <div style="background:rgba(255,255,255,.14);border-radius:var(--r2);padding:.6rem .9rem;text-align:center">
+            <div style="font-size:1.5rem;font-weight:800;line-height:1">3/4</div>
+            <div style="font-size:.62rem;opacity:.75">Done</div>
+          </div>
+        </div>
+        <div style="height:6px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden">
+          <div style="height:100%;width:75%;background:#fff;border-radius:99px"></div>
+        </div>
+        <div style="font-size:.73rem;opacity:.65;margin-top:5px">75% complete today</div>
+      </div>
+      <div style="padding:1.2rem 1.5rem">
+        <div style="display:flex;align-items:center;gap:12px;padding:.75rem 0;border-bottom:1px solid var(--border)"><div style="width:22px;height:22px;border-radius:7px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;font-size:11px;font-weight:700">✓</div><div style="flex:1;font-size:.86rem;color:var(--ink4);text-decoration:line-through">Reading: Skim passage</div><div style="font-size:.72rem;color:var(--ink4)">⏱ 20min</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:.75rem 0;border-bottom:1px solid var(--border)"><div style="width:22px;height:22px;border-radius:7px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;font-size:11px;font-weight:700">✓</div><div style="flex:1;font-size:.86rem;color:var(--ink4);text-decoration:line-through">Vocabulary: 20 words</div><div style="font-size:.72rem;color:var(--ink4)">⏱ 15min</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:.75rem 0;border-bottom:1px solid var(--border)"><div style="width:22px;height:22px;border-radius:7px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:white;font-size:11px;font-weight:700">✓</div><div style="flex:1;font-size:.86rem;color:var(--ink4);text-decoration:line-through">Writing Task 2 essay</div><div style="font-size:.72rem;color:var(--ink4)">⏱ 45min</div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:.75rem 0"><div style="width:22px;height:22px;border-radius:7px;background:var(--brand-lt);border:2px solid var(--brand);flex-shrink:0"></div><div style="flex:1;font-size:.86rem;font-weight:600;color:var(--ink)">Listening: Section 3</div><div style="font-size:.72rem;color:var(--ink4)">⏱ 30min</div></div>
+        <button onclick="location.href='signup.html'" style="width:100%;margin-top:1rem;background:var(--brand);border:none;border-radius:var(--r2);padding:.9rem;color:#fff;font-weight:700;font-size:.88rem;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px">
+          ▶ Start Listening Section 3
+        </button>
+      </div>
+      <div style="background:var(--bg2);padding:.9rem 1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px">
+        <span style="font-size:1.3rem">🔥</span>
+        <div><div style="font-size:.86rem;font-weight:700">14-day streak!</div><div style="font-size:.75rem;color:var(--ink3)">1 more day for a badge</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     IELTS SECTIONS
+══════════════════════════════════════ -->
+<section id="sections">
+  <div class="shb">
+    <div class="stag">IELTS Sections</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">All 4 skills,<br/><em style="color:var(--brand)">real exam format</em></h2>
+    <p class="sd">Every question type, timing, and scoring rubric mirrors the official IELTS Academic exam.</p>
+  </div>
+  <div class="g4" style="max-width:1060px;margin:0 auto">
+    <div class="card" style="padding:2rem">
+      <div style="width:54px;height:54px;background:var(--brand-lt);color:var(--brand);border-radius:var(--r3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.3rem">📖</div>
+      <div style="font-family:var(--display);font-size:1.2rem;margin-bottom:.3rem">Reading</div>
+      <div style="font-size:.75rem;color:var(--ink4);margin-bottom:1.2rem">60 min · 40 questions</div>
+      <div style="font-size:.82rem;color:var(--ink3);display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;gap:6px"><span style="color:var(--brand);font-weight:700">✓</span> True/False/NG</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--brand);font-weight:700">✓</span> Matching headings</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--brand);font-weight:700">✓</span> Summary completion</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--brand);font-weight:700">✓</span> Multiple choice</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--brand);font-weight:700">✓</span> Short answer</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="badge bb">Band 0–9</span></div>
+    </div>
+    <div class="card" style="padding:2rem">
+      <div style="width:54px;height:54px;background:var(--purple-lt);color:var(--purple);border-radius:var(--r3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.3rem">🎧</div>
+      <div style="font-family:var(--display);font-size:1.2rem;margin-bottom:.3rem">Listening</div>
+      <div style="font-size:.75rem;color:var(--ink4);margin-bottom:1.2rem">40 min · 40 questions</div>
+      <div style="font-size:.82rem;color:var(--ink3);display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;gap:6px"><span style="color:var(--purple);font-weight:700">✓</span> Form completion</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--purple);font-weight:700">✓</span> Matching</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--purple);font-weight:700">✓</span> Multiple choice</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--purple);font-weight:700">✓</span> Map labeling</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--purple);font-weight:700">✓</span> Table completion</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="badge bp">Band 0–9</span></div>
+    </div>
+    <div class="card" style="padding:2rem">
+      <div style="width:54px;height:54px;background:var(--amber-lt);color:var(--amber);border-radius:var(--r3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.3rem">✍️</div>
+      <div style="font-family:var(--display);font-size:1.2rem;margin-bottom:.3rem">Writing</div>
+      <div style="font-size:.75rem;color:var(--ink4);margin-bottom:1.2rem">60 min · 2 tasks</div>
+      <div style="font-size:.82rem;color:var(--ink3);display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;gap:6px"><span style="color:var(--amber);font-weight:700">✓</span> Task 1: Graph/chart</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--amber);font-weight:700">✓</span> Task 2: Essay</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--amber);font-weight:700">✓</span> AI instant scoring</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--amber);font-weight:700">✓</span> Model answer view</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--amber);font-weight:700">✓</span> Band feedback</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="badge ba">Band 0–9</span></div>
+    </div>
+    <div class="card" style="padding:2rem">
+      <div style="width:54px;height:54px;background:var(--green-lt);color:var(--green);border-radius:var(--r3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.3rem">🎙️</div>
+      <div style="font-family:var(--display);font-size:1.2rem;margin-bottom:.3rem">Speaking</div>
+      <div style="font-size:.75rem;color:var(--ink4);margin-bottom:1.2rem">11–14 min · 3 parts</div>
+      <div style="font-size:.82rem;color:var(--ink3);display:flex;flex-direction:column;gap:6px">
+        <span style="display:flex;gap:6px"><span style="color:var(--green);font-weight:700">✓</span> Part 1: Interview</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--green);font-weight:700">✓</span> Part 2: Long turn</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--green);font-weight:700">✓</span> Part 3: Discussion</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--green);font-weight:700">✓</span> AI pronunciation tips</span>
+        <span style="display:flex;gap:6px"><span style="color:var(--green);font-weight:700">✓</span> Band score estimate</span>
+      </div>
+      <div style="margin-top:1.2rem"><span class="badge bg">Band 0–9</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PRICING
+══════════════════════════════════════ -->
+<section id="pricing" style="background:var(--bg2)">
+  <div class="shb">
+    <div class="stag">Pricing</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Honest, transparent<br/><em style="color:var(--brand)">pricing</em></h2>
+    <p class="sd">Start free. Upgrade when you're ready. No hidden fees, no surprises.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:1.5rem;max-width:980px;margin:0 auto" class="pricing-grid">
+    <!-- Free -->
+    <div class="pc std">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink4);margin-bottom:1rem">Free</div>
+      <div style="font-size:3rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:.4rem">$0</div>
+      <div style="font-size:.85rem;color:var(--ink3);margin-bottom:2rem">Forever free</div>
+      <button class="btn btn-g lg full" style="margin-bottom:2rem" onclick="location.href='signup.html'">Get Started</button>
+      <div class="fr"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span> 3 mock exams / month</div>
+      <div class="fr"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span> Basic progress tracking</div>
+      <div class="fr"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span> Reading &amp; Listening practice</div>
+      <div class="fr"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span> 100-word vocabulary set</div>
+      <div class="fr"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span> Email support</div>
+    </div>
+    <!-- Self Study FEATURED -->
+    <div class="pc dark">
+      <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04)"></div>
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:1rem;background:var(--brand);border-radius:var(--rf);padding:4px 12px;font-size:.72rem;font-weight:700;position:relative">✨ Most Popular</div>
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.5;margin-bottom:1rem;position:relative">Self Study</div>
+      <div style="font-size:3rem;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:.4rem;position:relative">$20</div>
+      <div style="font-size:.85rem;opacity:.55;margin-bottom:2rem;position:relative">per month · cancel anytime</div>
+      <button class="btn btn-w lg full" style="margin-bottom:2rem;position:relative" onclick="location.href='signup.html'">Start Learning →</button>
+      <div style="font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.4;margin-bottom:.8rem;position:relative">Everything in Free, plus</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Unlimited mock exams</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Full progress analytics dashboard</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> All 4 IELTS sections</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> AI Writing &amp; Speaking feedback</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Typing speed trainer</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> 3,000+ vocabulary words</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Grammar for IELTS module</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Daily goals &amp; streak tracking</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Global leaderboard</div>
+      <div class="fr" style="opacity:.88;position:relative"><span style="color:#60a5fa;font-weight:700;flex-shrink:0">✓</span> Exam history &amp; analytics</div>
+    </div>
+    <!-- Centers -->
+    <div class="pc center">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--brand);margin-bottom:1rem">Education Centers</div>
+      <div style="font-size:2.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:.4rem">Custom</div>
+      <div style="font-size:.85rem;color:var(--ink3);margin-bottom:2rem">Tailored per student count</div>
+      <button class="btn btn-p lg full" style="margin-bottom:2rem" onclick="location.href='request-demo.html'">🏢 Book a Demo</button>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Custom subdomain &amp; branding</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Unlimited students &amp; teachers</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Admin + Teacher dashboards</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Custom question bank uploads</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Cheat detection &amp; logs</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Group exam scheduling</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> Advanced center analytics</div>
+      <div class="fr"><span style="color:var(--brand);font-weight:700;flex-shrink:0">✓</span> SLA &amp; dedicated support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     RANKING
+══════════════════════════════════════ -->
+<section id="ranking">
+  <div class="shb">
+    <div class="stag">Leaderboard</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Compete &amp; <em style="color:var(--brand)">climb the ranks</em></h2>
+    <p class="sd">Global and center-specific leaderboards updated in real-time.</p>
+  </div>
+  <div style="max-width:680px;margin:0 auto">
+    <div class="card" style="overflow:hidden">
+      <div style="background:var(--ink);padding:1.4rem 2rem;display:flex;align-items:center;justify-content:space-between">
+        <div style="font-family:var(--display);font-size:1.15rem;color:#fff">Global Leaderboard</div>
+        <div style="display:flex;gap:6px">
+          <button id="lb-w" onclick="setLbTab('w')" style="padding:4px 12px;border-radius:var(--rf);font-size:.73rem;font-weight:600;cursor:pointer;font-family:inherit;background:var(--brand);border:1px solid rgba(255,255,255,.15);color:#fff">Weekly</button>
+          <button id="lb-m" onclick="setLbTab('m')" style="padding:4px 12px;border-radius:var(--rf);font-size:.73rem;font-weight:600;cursor:pointer;font-family:inherit;background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.45)">Monthly</button>
+          <button id="lb-a" onclick="setLbTab('a')" style="padding:4px 12px;border-radius:var(--rf);font-size:.73rem;font-weight:600;cursor:pointer;font-family:inherit;background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.45)">All-time</button>
+        </div>
+      </div>
+      <!-- rows -->
+      <div class="lbr"><div style="width:34px;text-align:center;font-size:1.2rem;flex-shrink:0">🥇</div><div class="av" style="background:#dbeafe;color:#1e3a8a">ST</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.9rem">Sarvar T.</div><div style="font-size:.74rem;color:var(--ink4)">British Council TAS</div></div><div style="text-align:right;flex-shrink:0;margin-right:1rem"><div style="font-weight:800;font-size:1rem;color:var(--brand)">8.5</div><div style="font-size:.68rem;color:var(--ink4)">Band</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem">🔥 42</div><div style="font-size:.68rem;color:var(--ink4)">Streak</div></div></div>
+      <div class="lbr"><div style="width:34px;text-align:center;font-size:1.2rem;flex-shrink:0">🥈</div><div class="av" style="background:#fce7f3;color:#831843">DM</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.9rem">Dilnoza M.</div><div style="font-size:.74rem;color:var(--ink4)">Self-Study</div></div><div style="text-align:right;flex-shrink:0;margin-right:1rem"><div style="font-weight:800;font-size:1rem;color:var(--brand)">8.0</div><div style="font-size:.68rem;color:var(--ink4)">Band</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem">🔥 35</div><div style="font-size:.68rem;color:var(--ink4)">Streak</div></div></div>
+      <div class="lbr"><div style="width:34px;text-align:center;font-size:1.2rem;flex-shrink:0">🥉</div><div class="av" style="background:#d1fae5;color:#064e3b">AY</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.9rem">Azizbek Y.</div><div style="font-size:.74rem;color:var(--ink4)">IELTS Excellence</div></div><div style="text-align:right;flex-shrink:0;margin-right:1rem"><div style="font-weight:800;font-size:1rem;color:var(--brand)">7.5</div><div style="font-size:.68rem;color:var(--ink4)">Band</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem">🔥 21</div><div style="font-size:.68rem;color:var(--ink4)">Streak</div></div></div>
+      <div class="lbr"><div style="width:34px;text-align:center;font-size:.9rem;font-weight:700;color:var(--ink4);flex-shrink:0">#4</div><div class="av" style="background:#ede9fe;color:#3730a3">NK</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.9rem">Nodira K.</div><div style="font-size:.74rem;color:var(--ink4)">Self-Study</div></div><div style="text-align:right;flex-shrink:0;margin-right:1rem"><div style="font-weight:800;font-size:1rem;color:var(--brand)">7.5</div><div style="font-size:.68rem;color:var(--ink4)">Band</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem">🔥 18</div><div style="font-size:.68rem;color:var(--ink4)">Streak</div></div></div>
+      <div class="lbr" style="border-bottom:none"><div style="width:34px;text-align:center;font-size:.9rem;font-weight:700;color:var(--ink4);flex-shrink:0">#5</div><div class="av" style="background:#fef3c7;color:#78350f">BR</div><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:.9rem">Bekzod R.</div><div style="font-size:.74rem;color:var(--ink4)">Global Academy</div></div><div style="text-align:right;flex-shrink:0;margin-right:1rem"><div style="font-weight:800;font-size:1rem;color:var(--brand)">7.0</div><div style="font-size:.68rem;color:var(--ink4)">Band</div></div><div style="text-align:right;flex-shrink:0"><div style="font-weight:700;font-size:.88rem">🔥 14</div><div style="font-size:.68rem;color:var(--ink4)">Streak</div></div></div>
+      <div style="padding:1.1rem 2rem;text-align:center">
+        <button onclick="location.href='signup.html'" style="background:none;border:none;color:var(--brand);font-weight:600;font-size:.88rem;cursor:pointer;font-family:inherit">View full leaderboard →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section style="background:var(--bg2)">
+  <div class="shb">
+    <div class="stag">Success Stories</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Students who hit their<br/><em style="color:var(--brand)">target band</em></h2>
+  </div>
+  <div class="g3" style="max-width:1040px;margin:0 auto">
+    <div class="card" style="padding:2rem">
+      <div style="font-size:2rem;margin-bottom:1rem;opacity:.15;line-height:1">❝</div>
+      <p style="font-size:.9rem;color:var(--ink3);line-height:1.75;margin-bottom:1.5rem">The AI writing feedback on SkillOra showed me exactly why my Task 2 essays were losing marks. I went from 6.0 to 7.5 in just 3 months of consistent practice.</p>
+      <div style="padding-top:1.2rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem">
+        <div style="width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--brand),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.88rem">SK</div>
+        <div style="flex:1"><div style="font-weight:700;font-size:.9rem">Sarvinoz K.</div><div style="font-size:.75rem;color:var(--ink4)">Now studying at UK university</div></div>
+        <span class="badge bb">6.0 → 7.5</span>
+      </div>
+    </div>
+    <div class="card" style="padding:2rem">
+      <div style="font-size:2rem;margin-bottom:1rem;opacity:.15;line-height:1">❝</div>
+      <p style="font-size:.9rem;color:var(--ink3);line-height:1.75;margin-bottom:1.5rem">We manage 200+ students through SkillOra. The cheat detection alone saved us from a major exam scandal. The teacher analytics are genuinely exceptional.</p>
+      <div style="padding-top:1.2rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem">
+        <div style="width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#166534,#0f766e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.88rem">BT</div>
+        <div style="flex:1"><div style="font-weight:700;font-size:.9rem">Bobur T.</div><div style="font-size:.75rem;color:var(--ink4)">Center Admin — Global IELTS</div></div>
+        <span class="badge bg">+0.8 avg</span>
+      </div>
+    </div>
+    <div class="card" style="padding:2rem">
+      <div style="font-size:2rem;margin-bottom:1rem;opacity:.15;line-height:1">❝</div>
+      <p style="font-size:.9rem;color:var(--ink3);line-height:1.75;margin-bottom:1.5rem">The daily goal system kept me consistent for 45 days straight. The streak counter is genuinely motivating — I couldn't stop. Went from 7.0 to 8.0.</p>
+      <div style="padding-top:1.2rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:1rem">
+        <div style="width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#92400e,#b45309);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.88rem">MR</div>
+        <div style="flex:1"><div style="font-weight:700;font-size:.9rem">Malika R.</div><div style="font-size:.75rem;color:var(--ink4)">Band 8.0 — Self-Study</div></div>
+        <span class="badge ba">7.0 → 8.0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ABOUT US
+══════════════════════════════════════ -->
+<section id="about">
+  <div style="max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center" class="two-col">
+    <div>
+      <div class="stag">About Us</div>
+      <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Built by educators,<br/><em style="color:var(--brand)">for serious learners</em></h2>
+      <p class="sd" style="margin-bottom:1.4rem">SkillOra was created by IELTS instructors, engineers, and education researchers in Tashkent who were frustrated that every existing platform could test students but none could explain <em>why</em> they were losing marks.</p>
+      <p class="sd" style="margin-bottom:2.5rem">We built SkillOra with AI feedback, real skill diagnostics, anti-cheat infrastructure, and dashboards that give genuinely actionable insights to both students and teachers.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--ink3)"><span style="color:var(--brand)">📍</span> Based in Tashkent, UZ</div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--ink3)"><span style="color:var(--brand)">👥</span> 12,000+ active students</div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--ink3)"><span style="color:var(--brand)">🏢</span> 340+ partner centers</div>
+        <div style="display:flex;align-items:center;gap:9px;font-size:.87rem;color:var(--ink3)"><span style="color:var(--brand)">🏆</span> EdTech Award 2024</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r4);padding:2rem;text-align:center;transition:all .2s;cursor:default" onmouseenter="this.style.borderColor='var(--brand)';this.style.background='var(--brand-lt)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg2)'">
+        <div style="font-family:var(--display);font-size:2.8rem;color:var(--brand);line-height:1;margin-bottom:.4rem">2022</div>
+        <div style="font-weight:700;font-size:.96rem;margin-bottom:.2rem">Founded</div>
+        <div style="font-size:.78rem;color:var(--ink4)">Tashkent, Uzbekistan</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r4);padding:2rem;text-align:center;transition:all .2s;cursor:default" onmouseenter="this.style.borderColor='var(--brand)';this.style.background='var(--brand-lt)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg2)'">
+        <div style="font-family:var(--display);font-size:2.8rem;color:var(--brand);line-height:1;margin-bottom:.4rem">12k+</div>
+        <div style="font-weight:700;font-size:.96rem;margin-bottom:.2rem">Students</div>
+        <div style="font-size:.78rem;color:var(--ink4)">Monthly active users</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r4);padding:2rem;text-align:center;transition:all .2s;cursor:default" onmouseenter="this.style.borderColor='var(--brand)';this.style.background='var(--brand-lt)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg2)'">
+        <div style="font-family:var(--display);font-size:2.8rem;color:var(--brand);line-height:1;margin-bottom:.4rem">340+</div>
+        <div style="font-weight:700;font-size:.96rem;margin-bottom:.2rem">Centers</div>
+        <div style="font-size:.78rem;color:var(--ink4)">Partner institutions</div>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r4);padding:2rem;text-align:center;transition:all .2s;cursor:default" onmouseenter="this.style.borderColor='var(--brand)';this.style.background='var(--brand-lt)'" onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--bg2)'">
+        <div style="font-family:var(--display);font-size:2.8rem;color:var(--brand);line-height:1;margin-bottom:.4rem">7.2</div>
+        <div style="font-weight:700;font-size:.96rem;margin-bottom:.2rem">Avg Band</div>
+        <div style="font-size:.78rem;color:var(--ink4)">Platform-wide average</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FAQ
+══════════════════════════════════════ -->
+<section id="faq" style="background:var(--bg2)">
+  <div class="shb">
+    <div class="stag">FAQ</div>
+    <h2 class="sh" style="font-size:clamp(2rem,3.5vw,3rem)">Frequently asked<br/><em style="color:var(--brand)">questions</em></h2>
+    <p class="sd">Everything you need to know about SkillOra.</p>
+  </div>
+  <div style="max-width:740px;margin:0 auto">
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">Is the mock exam format exactly like the real IELTS?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">Yes. Our exams follow the official IELTS Academic format — same question types, timing (2h40m total), and scoring rubrics. Question banks are updated regularly to reflect current IELTS patterns.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">How does signup work — phone or email verification?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">We verify your email with a 6-digit code during signup. After that you log in using your phone number and password. For forgot password, we send a reset link to your email address.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">How does AI Writing feedback work?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">After submitting a Task 1 or Task 2 essay, our AI scores it on all 4 official IELTS criteria: Task Achievement, Coherence & Cohesion, Lexical Resource, and Grammatical Range & Accuracy. You also get sentence-level suggestions and a full model answer.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">Can I use SkillOra on mobile?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">Yes — SkillOra is fully mobile-responsive. Exams, Training Space, Typing Trainer, and Vocabulary all work on phones and tablets without any app download.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">How long does it take to set up a center?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">After a demo call, we set up your custom subdomain, configure branding, and onboard teachers. The whole process takes under 24 hours.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">What does the anti-cheat system detect?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">We log tab switches, window minimize/blur, copy & paste attempts, right-clicks, DevTools shortcuts, and inactivity periods. Each event is scored by severity and displayed in a per-student log for teachers and admins.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">Can teachers upload their own audio files for Listening?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">Yes. Teachers can upload MP3/WAV audio per section with separate answer sheets. Audio is stored securely and played once during the live exam session with no rewind allowed.</div>
+    </div>
+    <div class="fq">
+      <button class="fq-q" onclick="toggleFaq(this)">Is there a refund policy?<span class="fq-ch">▾</span></button>
+      <div class="fq-a">Self-study subscribers get a 7-day money-back guarantee. Contact us within 7 days for a full refund — no questions asked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════ -->
+<section style="background:var(--ink);position:relative;overflow:hidden;text-align:center">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:500px;pointer-events:none;background:radial-gradient(ellipse,rgba(26,78,216,.25) 0%,transparent 70%)"></div>
+  <div style="position:relative">
+    <div style="display:inline-flex;align-items:center;gap:8px;color:#60a5fa;font-size:.78rem;font-weight:600;background:rgba(96,165,250,.1);border:1px solid rgba(96,165,250,.2);border-radius:var(--rf);padding:5px 16px;margin-bottom:1.5rem">
+      ✨ No credit card needed for free plan
+    </div>
+    <h2 style="font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,5.5vw,5rem);color:#fff;line-height:1.06;letter-spacing:-.03em;margin-bottom:1.2rem">
+      Your band 7+<br/><em style="color:#60a5fa">starts today</em>
+    </h2>
+    <p style="color:rgba(255,255,255,.5);font-size:1.1rem;max-width:460px;margin:0 auto 3rem;line-height:1.75">
+      Join 12,000+ learners already improving with SkillOra.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-w xl" onclick="location.href='signup.html'">Start Self-Study Free →</button>
+      <button class="btn btn-ow xl" onclick="location.href='request-demo.html'">🏢 Book Center Demo</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div style="max-width:1080px;margin:0 auto">
+    <div class="fg">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;font-family:var(--display);font-size:1.3rem;color:#fff">
+          <div style="width:34px;height:34px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>SkillOra
+        </div>
+        <p style="font-size:.86rem;line-height:1.75;max-width:280px;margin-bottom:1.5rem">
+          The complete IELTS platform for self-learners and education centers. Practice smarter. Achieve your band.
+        </p>
+        <div style="display:flex;gap:.6rem">
+          <div style="width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;font-size:.9rem" onmouseenter="this.style.background='rgba(255,255,255,.12)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">✉️</div>
+          <div style="width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;font-size:.9rem" onmouseenter="this.style.background='rgba(255,255,255,.12)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">📞</div>
+          <div style="width:36px;height:36px;border-radius:var(--r);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;font-size:.9rem" onmouseenter="this.style.background='rgba(255,255,255,.12)'" onmouseleave="this.style.background='rgba(255,255,255,.06)'">🌐</div>
+        </div>
+      </div>
+      <div>
+        <div class="fh">Product</div>
+        <a class="fl" href="#features">Features</a>
+        <a class="fl" href="#training">Training Space</a>
+        <a class="fl" href="#pricing">Pricing</a>
+        <a class="fl" href="#ranking">Leaderboard</a>
+        <a class="fl" href="#sections">IELTS Sections</a>
+      </div>
+      <div>
+        <div class="fh">Company</div>
+        <a class="fl" href="#about">About Us</a>
+        <a class="fl">Blog</a>
+        <a class="fl">Careers</a>
+        <a class="fl">Press</a>
+        <a class="fl">Contact</a>
+      </div>
+      <div>
+        <div class="fh">Legal</div>
+        <a class="fl">Privacy Policy</a>
+        <a class="fl">Terms of Service</a>
+        <a class="fl">Cookie Policy</a>
+        <a class="fl">GDPR</a>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem">
+      <span>© 2025 SkillOra Inc. All rights reserved. Made in Tashkent 🇺🇿</span>
+      <span>IELTS® is a registered trademark of British Council, IDP &amp; Cambridge Assessment.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('sc',window.scrollY>20);
+});
+
+// Mobile toggle
+let mobOpen=false;
+function toggleMob(){
+  mobOpen=!mobOpen;
+  const mn=document.getElementById('mobnav');
+  mn.style.display=mobOpen?'flex':'none';
+  document.getElementById('mbt').textContent=mobOpen?'✕':'☰';
+}
+// Show mob btn on small screens
+function checkMob(){
+  const w=window.innerWidth<=920;
+  document.getElementById('mbt').style.display=w?'flex':'none';
+  if(!w){document.getElementById('mobnav').style.display='none';mobOpen=false;}
+}
+checkMob();
+window.addEventListener('resize',checkMob);
+
+// Feature tab data
+const STUDENT=[
+  {icon:'🎯',c:'var(--brand)',bg:'var(--brand-lt)',t:'Full Mock Exams',d:'IELTS-format tests with 2h40m timer, auto-save, and instant Reading/Listening grading.'},
+  {icon:'📊',c:'var(--purple)',bg:'var(--purple-lt)',t:'Progress Dashboard',d:'Band score trends, skill breakdown, weak area alerts, and daily goal tracking.'},
+  {icon:'⌨️',c:'var(--amber)',bg:'var(--amber-lt)',t:'Typing Speed Trainer',d:'Reach 40+ WPM for Writing tasks with timed exercises and accuracy charts.'},
+  {icon:'🧠',c:'var(--green)',bg:'var(--green-lt)',t:'IELTS Vocabulary',d:'3,000+ topic-based words with flashcards and spaced repetition system.'},
+  {icon:'✍️',c:'var(--brand)',bg:'var(--brand-lt)',t:'AI Writing Feedback',d:'Submit essays and get AI scores on all 4 IELTS criteria with model answers.'},
+  {icon:'🏆',c:'var(--amber)',bg:'var(--amber-lt)',t:'Achievements & Ranking',d:'Streak counters, badges, daily goals, and a global leaderboard to stay motivated.'},
+];
+const CENTER=[
+  {icon:'👥',c:'var(--brand)',bg:'var(--brand-lt)',t:'Student Management',d:'Add students to groups, track individual progress, and export performance reports.'},
+  {icon:'📚',c:'var(--purple)',bg:'var(--purple-lt)',t:'Custom Question Bank',d:'Upload Reading passages, Listening audio, Writing prompts, and Speaking cue cards.'},
+  {icon:'🛡️',c:'var(--green)',bg:'var(--green-lt)',t:'Cheat Detection',d:'Tab switching, copy/paste, window blur — all logged with per-student severity scores.'},
+  {icon:'📈',c:'var(--amber)',bg:'var(--amber-lt)',t:'Center Analytics',d:'Completion rates, avg band scores, teacher performance, and struggling student alerts.'},
+  {icon:'🌐',c:'var(--brand)',bg:'var(--brand-lt)',t:'White-Label Branding',d:'Custom subdomain (center.skillora.uz), logo, and brand colors throughout the platform.'},
+  {icon:'🎓',c:'var(--purple)',bg:'var(--purple-lt)',t:'Teacher Dashboard',d:'Grade Writing/Speaking, create group lessons, schedule deadlines, view analytics.'},
+];
+
+function renderFeats(data){
+  document.getElementById('feat-grid').innerHTML=data.map(f=>`
+    <div class="card" style="padding:1.9rem;display:flex;gap:1rem;cursor:default">
+      <div style="width:48px;height:48px;border-radius:14px;flex-shrink:0;background:${f.bg};color:${f.c};display:flex;align-items:center;justify-content:center;font-size:1.3rem">${f.icon}</div>
+      <div><div style="font-weight:700;font-size:.97rem;margin-bottom:.4rem">${f.t}</div><p style="font-size:.84rem;color:var(--ink3);line-height:1.65">${f.d}</p></div>
+    </div>
+  `).join('');
+}
+renderFeats(STUDENT);
+
+function switchTab(type){
+  document.getElementById('tab1').classList.toggle('on',type==='student');
+  document.getElementById('tab2').classList.toggle('on',type==='center');
+  renderFeats(type==='student'?STUDENT:CENTER);
+}
+
+// Training skills
+const SKILLS=[
+  {i:'📖',c:'var(--brand)',t:'Reading Drills',d:'Timed passages, skim/scan exercises by question type.'},
+  {i:'🎧',c:'var(--purple)',t:'Listening Exercises',d:'Sections 1–4 with audio, transcripts, and answer review.'},
+  {i:'✍️',c:'var(--amber)',t:'Writing Workshop',d:'Task 1 & 2 with AI scoring and model answer comparisons.'},
+  {i:'🎙️',c:'var(--green)',t:'Speaking Practice',d:'Parts 1–3 cue cards with AI pronunciation feedback.'},
+];
+document.getElementById('train-skills').innerHTML=SKILLS.map(s=>`
+  <div style="display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--border);border-radius:var(--r3);padding:1rem 1.2rem;margin-bottom:.7rem;transition:all .2s;cursor:pointer"
+    onmouseenter="this.style.borderColor='var(--brand)';this.style.transform='translateX(5px)'"
+    onmouseleave="this.style.borderColor='var(--border)';this.style.transform='translateX(0)'">
+    <div style="font-size:1.4rem;flex-shrink:0">${s.i}</div>
+    <div style="flex:1"><div style="font-weight:700;font-size:.9rem">${s.t}</div><div style="font-size:.8rem;color:var(--ink3)">${s.d}</div></div>
+    <span style="color:var(--ink4);font-size:.9rem">→</span>
+  </div>
+`).join('');
+
+// FAQ toggle
+function toggleFaq(btn){
+  const item=btn.closest('.fq');
+  const wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.fq').forEach(f=>f.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+// Leaderboard tab toggle
+function setLbTab(type){
+  ['w','m','a'].forEach(t=>{
+    const btn=document.getElementById('lb-'+t);
+    const on=t===type;
+    btn.style.background=on?'var(--brand)':'transparent';
+    btn.style.color=on?'#fff':'rgba(255,255,255,.45)';
+  });
+}
+</script>
+</body>
+</html>
